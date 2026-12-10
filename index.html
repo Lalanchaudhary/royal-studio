@@ -6,18 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>ROYAL STUDIO | 12% OFF</title>
-
 <meta name="description" content="Welcome to ROYAL STUDIO. Book your first session and get 12% OFF.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-
-/* GLOBAL */
-
 * {
     margin: 0;
     padding: 0;
@@ -28,18 +23,20 @@ html {
     scroll-behavior: smooth;
 }
 
-body {
-    font-family: 'Montserrat', sans-serif;
-    background: #050505;
-    color: #fff;
-    overflow-x: hidden;
+:root {
+    --gold: #d6ad60;
+    --light-gold: #f5df9b;
+    --silver: #d9dce2;
+    --black: #050505;
+    --dark: #101010;
+    --white: #ffffff;
 }
 
-:root {
-    --red: #e50920;
-    --gold: #e6bd78;
-    --black: #050505;
-    --white: #ffffff;
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--black);
+    color: white;
+    overflow-x: hidden;
 }
 
 /* NAVBAR */
@@ -51,8 +48,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #080808;
-    border-bottom: 1px solid #222;
+    background: linear-gradient(90deg, #050505, #171717, #050505);
+    border-bottom: 1px solid rgba(214,173,96,.4);
     position: relative;
     z-index: 10;
 }
@@ -61,10 +58,12 @@ body {
     font-size: 25px;
     font-weight: 900;
     letter-spacing: 2px;
+    color: var(--silver);
 }
 
-.logo span {
-    color: var(--red);
+.logo span,
+.footer-logo span {
+    color: var(--gold);
 }
 
 .nav-links {
@@ -87,18 +86,19 @@ body {
 
 .nav-btn {
     text-decoration: none;
-    background: var(--red);
-    color: white;
+    background: linear-gradient(135deg, #f5df9b, #b88a3c);
+    color: #080808;
     padding: 13px 23px;
     border-radius: 4px;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     transition: .3s;
+    box-shadow: 0 0 18px rgba(214,173,96,.2);
 }
 
 .nav-btn:hover {
-    background: var(--gold);
-    color: black;
+    background: var(--silver);
+    transform: translateY(-3px);
 }
 
 /* HERO SECTION */
@@ -112,35 +112,50 @@ body {
     text-align: center;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
 
     background:
-    radial-gradient(ellipse at center, #271014 0%, #10090b 48%, #050505 100%);
+        radial-gradient(ellipse at center, #252017 0%, #11100d 40%, #050505 100%);
 }
 
-/* Subtle patterns */
+/* GOLD CIRCULAR PATTERN */
 
 .hero::before {
     content: "";
     position: absolute;
-    width: 450px;
-    height: 450px;
-    border: 1px solid rgba(229,9,32,.13);
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(214,173,96,.3);
     border-radius: 50%;
     box-shadow:
-    0 0 80px rgba(229,9,32,.12),
-    inset 0 0 80px rgba(229,9,32,.08);
+        0 0 50px rgba(214,173,96,.1),
+        inset 0 0 80px rgba(214,173,96,.08),
+        0 0 0 30px rgba(214,173,96,.025),
+        0 0 0 60px rgba(214,173,96,.02);
+    z-index: -1;
 }
+
+/* GOLD DOT AND DIAGONAL PATTERNS */
 
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: .12;
+    opacity: .19;
     pointer-events: none;
+    z-index: -1;
 
-    background-image: radial-gradient(#e6bd78 1px, transparent 1px);
-    background-size: 35px 35px;
+    background-image:
+        radial-gradient(circle, #d6ad60 1px, transparent 1.5px),
+        repeating-linear-gradient(
+            135deg,
+            transparent 0px,
+            transparent 35px,
+            rgba(214,173,96,.13) 36px,
+            transparent 37px
+        );
 
+    background-size: 32px 32px, 100% 100%;
     mask-image: linear-gradient(to bottom, transparent, black, transparent);
 }
 
@@ -169,16 +184,17 @@ body {
 
     background: linear-gradient(
         180deg,
-        #ffffff 10%,
-        #d7d7d7 45%,
-        #8c8c8c 100%
+        #ffffff 5%,
+        #d9dce2 35%,
+        #858585 70%,
+        #ffffff 100%
     );
 
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 
-    filter: drop-shadow(0 8px 20px rgba(229,9,32,.2));
+    filter: drop-shadow(0 8px 20px rgba(214,173,96,.2));
 }
 
 .studio-name {
@@ -193,16 +209,20 @@ body {
 /* DIVIDER */
 
 .divider {
-    width: 150px;
+    width: 180px;
     height: 2px;
     margin: 30px auto;
+
     background: linear-gradient(
         90deg,
         transparent,
-        var(--red),
+        var(--silver),
         var(--gold),
+        var(--light-gold),
         transparent
     );
+
+    box-shadow: 0 0 15px rgba(214,173,96,.5);
 }
 
 /* DISCOUNT */
@@ -211,20 +231,32 @@ body {
     font-size: clamp(65px, 11vw, 115px);
     font-weight: 900;
     line-height: 1;
-    color: var(--red);
-    text-shadow: 0 0 35px rgba(229,9,32,.3);
+
+    background: linear-gradient(
+        135deg,
+        #fff2c5,
+        #d6ad60,
+        #a77b32
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 20px rgba(214,173,96,.25));
     margin-top: 15px;
 }
 
 .hero h2 span {
-    color: var(--gold);
+    color: var(--silver);
+    -webkit-text-fill-color: var(--silver);
 }
 
 .offer-text {
     font-size: 13px;
     letter-spacing: 5px;
     font-weight: 700;
-    color: #ddd;
+    color: #dedede;
     margin-top: 20px;
 }
 
@@ -239,30 +271,30 @@ body {
     margin-top: 40px;
     padding: 17px 45px;
 
-    background: linear-gradient(135deg,#25d366,#078d42);
-    color: white;
+    background: linear-gradient(135deg, #f5df9b, #c69a4d, #a77b32);
+    color: #080808;
 
     text-decoration: none;
     font-size: 15px;
     font-weight: 900;
     letter-spacing: 2px;
 
-    border: 1px solid #8cffb1;
+    border: 1px solid #ffe9b0;
     border-radius: 50px;
 
-    box-shadow: 0 0 30px rgba(37,211,102,.25);
+    box-shadow: 0 0 25px rgba(214,173,96,.25);
     transition: .35s;
 }
 
 .whatsapp-btn:hover {
     transform: translateY(-5px) scale(1.04);
-    box-shadow: 0 0 45px rgba(37,211,102,.5);
+    box-shadow: 0 0 40px rgba(214,173,96,.5);
 }
 
 .whatsapp-btn svg {
     width: 23px;
     height: 23px;
-    fill: white;
+    fill: #080808;
 }
 
 /* BOTTOM TEXT */
@@ -270,31 +302,29 @@ body {
 .bottom-text {
     margin-top: 35px;
     font-size: 10px;
-    color: #888;
+    color: #aaa;
     letter-spacing: 3px;
 }
 
 /* FOOTER */
 
 .footer {
-    background: #080808;
+    background: linear-gradient(90deg, #050505, #171717, #050505);
     padding: 30px 20px;
     text-align: center;
-    border-top: 1px solid #222;
+    border-top: 1px solid rgba(214,173,96,.4);
+    position: relative;
 }
 
 .footer-logo {
     font-size: 23px;
     font-weight: 900;
     letter-spacing: 2px;
-}
-
-.footer-logo span {
-    color: var(--red);
+    color: var(--silver);
 }
 
 .footer p {
-    color: #777;
+    color: #999;
     font-size: 11px;
     margin-top: 12px;
 }
@@ -307,22 +337,24 @@ body {
     bottom: 25px;
     z-index: 100;
 
-    background: #25d366;
-    color: white;
+    background: linear-gradient(135deg, #f5df9b, #bd9144);
+    color: #080808;
 
     padding: 15px 22px;
     border-radius: 50px;
 
     text-decoration: none;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 900;
 
-    box-shadow: 0 5px 25px rgba(37,211,102,.3);
+    border: 1px solid #ffe6a4;
+    box-shadow: 0 5px 25px rgba(214,173,96,.3);
     transition: .3s;
 }
 
 .float-whatsapp:hover {
     transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(214,173,96,.5);
 }
 
 /* ANIMATION */
@@ -419,28 +451,40 @@ body {
 }
 
 </style>
+
+<!-- TRACKING CODE - PRESERVED -->
+
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PFXM5XGD"></script>
+
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+window.dataLayer = window.dataLayer || [];
+
+function gtag(){
+    dataLayer.push(arguments);
+}
+
+gtag('js', new Date());
 </script>
-<!-- Event snippet for Outbound click conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+
+<!-- CONVERSION TRACKING -->
+
 <script>
 function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18604096937/Mg7pCN_zoMIdEKn7j6dF',
-      'value': 1.0,
-      'currency': 'INR',
-      'event_callback': callback
-  });
-  return false;
+
+    var callback = function () {
+        if (typeof(url) != 'undefined') {
+            window.location = url;
+        }
+    };
+
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18604096937/Mg7pCN_zoMIdEKn7j6dF',
+        'value': 1.0,
+        'currency': 'INR',
+        'event_callback': callback
+    });
+
+    return false;
 }
 </script>
 
@@ -468,7 +512,6 @@ function gtag_report_conversion(url) {
 
 </nav>
 
-
 <!-- HERO SECTION -->
 
 <section class="hero" id="home">
@@ -488,7 +531,7 @@ function gtag_report_conversion(url) {
         <div class="divider"></div>
 
         <h2 id="offer">
-            12% <span>OFF</span>
+            15% <span>OFF</span>
         </h2>
 
         <p class="offer-text">
@@ -496,14 +539,14 @@ function gtag_report_conversion(url) {
         </p>
 
         <a
-        href="https://wa.me/919508264593?text=I%20WANT%20ID%20HERE.."
-        class="whatsapp-btn"
-        target="_blank"
-        onclick="return gtag_report_conversion(this.href)"
-        rel="noopener noreferrer">
+            href="https://wa.me/917982882753?text=I%20WANT%20ID%20HERE.."
+            class="whatsapp-btn"
+            target="_blank"
+            onclick="return gtag_report_conversion(this.href)"
+            rel="noopener noreferrer">
 
             <svg viewBox="0 0 24 24">
-                <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.1-3.7-8.3ZM12.1 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.7 9.7 0 0 1-1.5-5.2 9.9 9.9 0 1 1 9.9 9.8Zm5.4-7.4c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.4.2-.7.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.6-1-2.1-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.5s1.1 2.8 1.3 3c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.5Z"/>
+                <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.1-3.7-8.3ZM12.1 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.7 9.7 0 0 1-1.5-5.2 9.9 9.9 0 1 1 9.9 9.8Zm5.4-7.4c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.5-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.6-1-2.1-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.5s1.1 2.8 1.3 3c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.5Z"/>
             </svg>
 
             BOOK NOW
@@ -517,7 +560,6 @@ function gtag_report_conversion(url) {
     </div>
 
 </section>
-
 
 <!-- FOOTER -->
 
@@ -537,15 +579,14 @@ function gtag_report_conversion(url) {
 
 </footer>
 
-
 <!-- FLOATING WHATSAPP BUTTON -->
 
 <a
-href="https://wa.me/919508264593?text=I%20WANT%20ID%20HERE.."
-class="float-whatsapp"
-target="_blank"
-onclick="return gtag_report_conversion(this.href)"
-rel="noopener noreferrer">
+    href="https://wa.me/917982882753?text=I%20WANT%20ID%20HERE.."
+    class="float-whatsapp"
+    target="_blank"
+    onclick="return gtag_report_conversion(this.href)"
+    rel="noopener noreferrer">
 
     ☎ BOOK NOW
 
