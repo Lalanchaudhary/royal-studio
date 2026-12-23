@@ -2,584 +2,1051 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ROYAL STUDIO | 12% OFF</title>
-<meta name="description" content="Welcome to ROYAL STUDIO. Book your first session and get 12% OFF.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-:root {
-    --gold: #d6ad60;
-    --light-gold: #f5df9b;
-    --silver: #d9dce2;
-    --black: #050505;
-    --dark: #101010;
-    --white: #ffffff;
-}
-
-body {
-    font-family: 'Montserrat', sans-serif;
-    background: var(--black);
-    color: white;
-    overflow-x: hidden;
-}
-
-/* NAVBAR */
-
-.navbar {
-    width: 100%;
-    height: 85px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(90deg, #050505, #171717, #050505);
-    border-bottom: 1px solid rgba(214,173,96,.4);
-    position: relative;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--silver);
-}
-
-.logo span,
-.footer-logo span {
-    color: var(--gold);
-}
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-    list-style: none;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: #ccc;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: var(--gold);
-}
-
-.nav-btn {
-    text-decoration: none;
-    background: linear-gradient(135deg, #f5df9b, #b88a3c);
-    color: #080808;
-    padding: 13px 23px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 900;
-    transition: .3s;
-    box-shadow: 0 0 18px rgba(214,173,96,.2);
-}
-
-.nav-btn:hover {
-    background: var(--silver);
-    transform: translateY(-3px);
-}
-
-/* HERO SECTION */
-
-.hero {
-    min-height: 650px;
-    padding: 80px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-
-    background:
-        radial-gradient(ellipse at center, #252017 0%, #11100d 40%, #050505 100%);
-}
-
-/* GOLD CIRCULAR PATTERN */
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    border: 1px solid rgba(214,173,96,.3);
-    border-radius: 50%;
-    box-shadow:
-        0 0 50px rgba(214,173,96,.1),
-        inset 0 0 80px rgba(214,173,96,.08),
-        0 0 0 30px rgba(214,173,96,.025),
-        0 0 0 60px rgba(214,173,96,.02);
-    z-index: -1;
-}
-
-/* GOLD DOT AND DIAGONAL PATTERNS */
-
-.hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: .19;
-    pointer-events: none;
-    z-index: -1;
-
-    background-image:
-        radial-gradient(circle, #d6ad60 1px, transparent 1.5px),
-        repeating-linear-gradient(
-            135deg,
-            transparent 0px,
-            transparent 35px,
-            rgba(214,173,96,.13) 36px,
-            transparent 37px
-        );
-
-    background-size: 32px 32px, 100% 100%;
-    mask-image: linear-gradient(to bottom, transparent, black, transparent);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 850px;
-    animation: fadeUp 1.2s ease;
-}
-
-/* STUDIO TEXT */
-
-.studio-tag {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 7px;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(75px, 14vw, 155px);
-    font-weight: 900;
-    letter-spacing: 10px;
-    line-height: 1;
-
-    background: linear-gradient(
-        180deg,
-        #ffffff 5%,
-        #d9dce2 35%,
-        #858585 70%,
-        #ffffff 100%
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    filter: drop-shadow(0 8px 20px rgba(214,173,96,.2));
-}
-
-.studio-name {
-    font-size: 15px;
-    color: var(--gold);
-    letter-spacing: 12px;
-    font-weight: 700;
-    margin-top: 18px;
-    margin-left: 10px;
-}
-
-/* DIVIDER */
-
-.divider {
-    width: 180px;
-    height: 2px;
-    margin: 30px auto;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        var(--silver),
-        var(--gold),
-        var(--light-gold),
-        transparent
-    );
-
-    box-shadow: 0 0 15px rgba(214,173,96,.5);
-}
-
-/* DISCOUNT */
-
-.hero h2 {
-    font-size: clamp(65px, 11vw, 115px);
-    font-weight: 900;
-    line-height: 1;
-
-    background: linear-gradient(
-        135deg,
-        #fff2c5,
-        #d6ad60,
-        #a77b32
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    filter: drop-shadow(0 0 20px rgba(214,173,96,.25));
-    margin-top: 15px;
-}
-
-.hero h2 span {
-    color: var(--silver);
-    -webkit-text-fill-color: var(--silver);
-}
-
-.offer-text {
-    font-size: 13px;
-    letter-spacing: 5px;
-    font-weight: 700;
-    color: #dedede;
-    margin-top: 20px;
-}
-
-/* WHATSAPP BUTTON */
-
-.whatsapp-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-
-    margin-top: 40px;
-    padding: 17px 45px;
-
-    background: linear-gradient(135deg, #f5df9b, #c69a4d, #a77b32);
-    color: #080808;
-
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 2px;
-
-    border: 1px solid #ffe9b0;
-    border-radius: 50px;
-
-    box-shadow: 0 0 25px rgba(214,173,96,.25);
-    transition: .35s;
-}
-
-.whatsapp-btn:hover {
-    transform: translateY(-5px) scale(1.04);
-    box-shadow: 0 0 40px rgba(214,173,96,.5);
-}
-
-.whatsapp-btn svg {
-    width: 23px;
-    height: 23px;
-    fill: #080808;
-}
-
-/* BOTTOM TEXT */
-
-.bottom-text {
-    margin-top: 35px;
-    font-size: 10px;
-    color: #aaa;
-    letter-spacing: 3px;
-}
-
-/* FOOTER */
-
-.footer {
-    background: linear-gradient(90deg, #050505, #171717, #050505);
-    padding: 30px 20px;
-    text-align: center;
-    border-top: 1px solid rgba(214,173,96,.4);
-    position: relative;
-}
-
-.footer-logo {
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: var(--silver);
-}
-
-.footer p {
-    color: #999;
-    font-size: 11px;
-    margin-top: 12px;
-}
-
-/* FLOATING WHATSAPP */
-
-.float-whatsapp {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 100;
-
-    background: linear-gradient(135deg, #f5df9b, #bd9144);
-    color: #080808;
-
-    padding: 15px 22px;
-    border-radius: 50px;
-
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 900;
-
-    border: 1px solid #ffe6a4;
-    box-shadow: 0 5px 25px rgba(214,173,96,.3);
-    transition: .3s;
-}
-
-.float-whatsapp:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 30px rgba(214,173,96,.5);
-}
-
-/* ANIMATION */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* RESPONSIVE */
-
-@media(max-width:768px) {
-
-    .navbar {
-        height: 70px;
-        padding: 0 5%;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .nav-links {
-        display: none;
-    }
-
-    .nav-btn {
-        padding: 11px 15px;
-        font-size: 10px;
-    }
-
-    .hero {
-        min-height: 600px;
-        padding: 60px 15px;
-    }
-
-    .hero::before {
-        width: 300px;
-        height: 300px;
-    }
-
-    .hero h1 {
-        letter-spacing: 5px;
-    }
-
-    .studio-tag {
-        font-size: 10px;
-        letter-spacing: 4px;
-    }
-
-    .studio-name {
-        font-size: 12px;
-        letter-spacing: 8px;
-    }
-
-    .offer-text {
-        font-size: 10px;
-        letter-spacing: 3px;
-    }
-
-    .whatsapp-btn {
-        padding: 15px 30px;
-        font-size: 13px;
-    }
-
-    .bottom-text {
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
-
-    .float-whatsapp {
-        right: 15px;
-        bottom: 15px;
-        padding: 13px 17px;
-        font-size: 11px;
-    }
-}
-
-@media(max-width:380px) {
-    .hero h1 {
-        font-size: 65px;
-    }
-
-    .hero h2 {
-        font-size: 60px;
-    }
-}
-
-</style>
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P5JBCLX2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROYAL STUDIO | Official Website & Booking Enquiries</title>
+
+    <meta name="description" content="Visit ROYAL STUDIO for service information, booking enquiries, pricing and customer assistance. Contact our team directly through WhatsApp.">
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#101010">
+
+    <style>
+        :root {
+            --red: #ef4444;
+            --black: #101010;
+            --card: #191919;
+            --white: #ffffff;
+            --muted: #b5b5b5;
+            --green: #25d366;
+            --border: #303030;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #101010;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            border: 0;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 90px 0;
+            background:
+                radial-gradient(
+                    ellipse at 50% 0%,
+                    #481719 0%,
+                    #171010 40%,
+                    #101010 75%
+                );
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 20px;
+            border: 1px solid #703333;
+            border-radius: 50px;
+            color: #ffaaaa;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: clamp(48px, 10vw, 100px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: var(--red);
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 4vw, 30px);
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: transform .2s, opacity .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: .9;
+        }
+
+        .btn-whatsapp {
+            background: var(--green);
+            color: #062b15;
+        }
+
+        .btn-outline {
+            border: 1px solid #777;
+            color: white;
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: white;
+        }
+
+        .hero-note {
+            display: block;
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(28px, 5vw, 40px);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        .about {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            padding: 30px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .card .number {
+            font-size: 35px;
+            color: var(--red);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .alternate {
+            background: #141414;
+        }
+
+        .contact-box {
+            padding: 45px 25px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .contact-number {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--white);
+            margin: 15px 0 25px;
+        }
+
+        .business-info {
+            margin: 25px auto;
+            max-width: 650px;
+            text-align: left;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .business-info p {
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .business-info strong {
+            color: white;
+        }
+
+        .faq {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        details {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            padding: 20px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        details p {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .policy {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .policy h3 {
+            margin: 22px 0 8px;
+            color: white;
+        }
+
+        .policy p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            padding: 45px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--green);
+            color: #062b15;
+            border-radius: 50px;
+            padding: 14px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 5px 25px #0006;
+            z-index: 99;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--red);
+            outline-offset: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: #191919;
+                flex-direction: column;
+                padding: 25px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 540px;
+                padding: 65px 0;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons .btn {
+                width: 100%;
+            }
+
+            .floating-whatsapp {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            footer {
+                padding-bottom: 95px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NW7D5FPL"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Google Ads Tracking -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18626988550"></script>
-
-<script>
-window.dataLayer = window.dataLayer || [];
-
-function gtag() {
-    dataLayer.push(arguments);
-}
-
-gtag('js', new Date());
-gtag('config', 'AW-18626988550');
-</script>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">
+            ROYAL <span>STUDIO</span>
+        </a>
 
-<nav class="navbar">
+        <button class="menu-btn"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navigation">
+            ☰
+        </button>
 
-    <div class="logo">
-        ROYAL<span>.</span> STUDIO
+        <nav id="navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+            <a href="#privacy">Privacy Policy</a>
+        </nav>
     </div>
+</header>
 
-    <ul class="nav-links">
-        <li><a href="#home">HOME</a></li>
-        <li><a href="#offer">OFFER</a></li>
-        <li><a href="#contact">CONTACT</a></li>
-    </ul>
+<main>
 
-    <a href="#contact" class="nav-btn">
-        BOOK NOW
-    </a>
+    <!-- HERO SECTION -->
 
-</nav>
+    <section class="hero" id="home">
+        <div class="container">
 
-<!-- HERO SECTION -->
+            <span class="eyebrow">
+                Welcome to ROYAL Studio
+            </span>
 
-<section class="hero" id="home">
+            <h1>ROYAL <span>STUDIO</span></h1>
 
-    <div class="hero-content">
+            <h2>Service Information & Booking Enquiries</h2>
 
-        <div class="studio-tag">
-            ✦ PREMIUM STUDIO ✦
-        </div>
+            <p>
+                Explore our services, enquire about availability,
+                request pricing information and connect directly
+                with our team before making a booking.
+            </p>
 
-        <h1>ROYAL</h1>
-
-        <div class="studio-name">
-            STUDIO
-        </div>
-
-        <div class="divider"></div>
-
-        <h2 id="offer">
-            15% <span>OFF</span>
-        </h2>
-
-        <p class="offer-text">
-            ON YOUR FIRST BOOKING
-        </p>
-
-        <a
-            href="https://wa.me/916204233617?text=I%20WANT%20ID%20HERE.."
-            class="whatsapp-btn"
-            target="_blank"
-            onclick="if (typeof gtag === 'function') {
+            <div class="buttons">
+                <a class="btn btn-whatsapp"
+                   href="https://wa.me/916204233617?text=Hello%20ROYAL%20STUDIO%2C%20I%20want%20to%20know%20more.."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onclick="if (typeof gtag === 'function') {
         gtag('event', 'conversion', {
-            'send_to': 'AW-18626988550/mWXeCMnzqMkdEIaUhbJF',
+            'send_to': 'AW-18647973515/Fh7WCKbv_tEdEIv9hbxF',
             'value': 1.0,
             'currency': 'INR'
         });
-    }"
-            rel="noopener noreferrer">
+    }">
+                    Chat on WhatsApp
+                </a>
 
-            <svg viewBox="0 0 24 24">
-                <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.1-3.7-8.3ZM12.1 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.7 9.7 0 0 1-1.5-5.2 9.9 9.9 0 1 1 9.9 9.8Zm5.4-7.4c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.5-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.6-1-2.1-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.5s1.1 2.8 1.3 3c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.5Z"/>
-            </svg>
+                <a class="btn btn-outline" href="#services">
+                    Explore Services
+                </a>
+            </div>
 
-            BOOK NOW
+            <span class="hero-note">
+                Contacting us does not create a paid booking.
+            </span>
 
-        </a>
-
-        <div class="bottom-text">
-            YOUR MOMENTS · OUR PASSION
         </div>
+    </section>
 
-    </div>
+    <!-- ABOUT SECTION -->
 
-</section>
+    <section id="about">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>About ROYAL Studio</h2>
+                <p>Clear communication and informed decisions.</p>
+            </div>
+
+            <div class="about">
+                <p>
+                    ROYAL STUDIO provides customers with a direct
+                    channel to obtain information about its services,
+                    availability, pricing and booking requirements.
+                    Customers should review all applicable service
+                    details and charges before confirming a booking.
+                </p>
+
+                <!-- Replace with your actual business description. -->
+                <p>
+                    Business activity:
+                    [INSERT ACTUAL BUSINESS ACTIVITY AND DESCRIPTION]
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACTUAL SERVICES -->
+
+    <section class="alternate" id="services">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Review service details before booking.</p>
+            </div>
+
+            <!-- Replace all placeholders with genuine services. -->
+
+            <div class="grid">
+
+                <article class="card">
+                    <div class="number">01</div>
+                    <h3>[Actual Service Name]</h3>
+                    <p>[Accurate service description and inclusions]</p>
+                    <p>Duration: [Actual Duration]</p>
+                    <p>Price: [Actual Price or Pricing Method]</p>
+                </article>
+
+                <article class="card">
+                    <div class="number">02</div>
+                    <h3>[Actual Service Name]</h3>
+                    <p>[Accurate service description and inclusions]</p>
+                    <p>Duration: [Actual Duration]</p>
+                    <p>Price: [Actual Price or Pricing Method]</p>
+                </article>
+
+                <article class="card">
+                    <div class="number">03</div>
+                    <h3>[Actual Service Name]</h3>
+                    <p>[Accurate service description and inclusions]</p>
+                    <p>Duration: [Actual Duration]</p>
+                    <p>Price: [Actual Price or Pricing Method]</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING PROCESS -->
+
+    <section id="booking">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>How to Book</h2>
+                <p>Three simple steps.</p>
+            </div>
+
+            <div class="grid">
+
+                <article class="card">
+                    <div class="number">01</div>
+                    <h3>Contact Our Team</h3>
+                    <p>
+                        Send us a WhatsApp message with your
+                        service requirements.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="number">02</div>
+                    <h3>Review Details</h3>
+                    <p>
+                        Confirm service inclusions, availability,
+                        total charges and applicable booking terms.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="number">03</div>
+                    <h3>Confirm Booking</h3>
+                    <p>
+                        Proceed only after reviewing and agreeing
+                        to the applicable booking conditions.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="alternate" id="contact">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Connect directly with ROYAL STUDIO.</p>
+            </div>
+
+            <div class="contact-box">
+
+                <h3>Booking & Customer Enquiries</h3>
+
+                <p>
+                    Contact us for service information,
+                    pricing and booking assistance.
+                </p>
+
+                <div class="contact-number">
+                    +91 83407 41395
+                </div>
+
+                <a class="btn btn-whatsapp"
+                   href="https://wa.me/916204233617?text=Hello%20ROYAL%20STUDIO%2C%20I%20have%20a%20booking%20enquiry."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18647973515/Fh7WCKbv_tEdEIv9hbxF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">
+                    Contact on WhatsApp
+                </a>
+
+                <div class="business-info">
+
+                    <p>
+                        <strong>Business Name:</strong>
+                        ROYAL STUDIO
+                    </p>
+
+                    <p>
+                        <strong>Legal Business Name:</strong>
+                        [Actual Registered or Proprietor Name]
+                    </p>
+
+                    <p>
+                        <strong>Business Address:</strong>
+                        [Actual Business Address]
+                    </p>
+
+                    <p>
+                        <strong>Business Hours:</strong>
+                        [Actual Opening Hours]
+                    </p>
+
+                    <p>
+                        <strong>WhatsApp:</strong>
+                        +91 6204233617
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        [Actual Business Email]
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+
+    <section id="faq">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq">
+
+                <details>
+                    <summary>How can I make a booking?</summary>
+                    <p>
+                        Contact our team through the WhatsApp
+                        number displayed on this website.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How can I check service prices?</summary>
+                    <p>
+                        Review the service information on this
+                        website and request confirmation of the
+                        total price before booking.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does sending a message confirm my booking?</summary>
+                    <p>
+                        No. Sending a WhatsApp message is an
+                        enquiry only. Booking confirmation is
+                        subject to availability and agreed terms.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How can I cancel a booking?</summary>
+                    <p>
+                        Contact our customer assistance number.
+                        Cancellation and refund eligibility will
+                        follow the published booking conditions.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+
+    <section class="alternate" id="privacy">
+        <div class="container policy">
+
+            <div class="section-title">
+                <h2>Privacy Policy</h2>
+            </div>
+
+            <p>
+                This privacy notice explains how ROYAL STUDIO
+                handles information received through customer
+                enquiries and booking communications.
+            </p>
+
+            <h3>1. Information Collection</h3>
+
+            <p>
+                This website does not contain a registration or
+                payment form. When you contact us through WhatsApp,
+                we may receive your phone number, profile name,
+                messages and information you voluntarily provide.
+            </p>
+
+            <h3>2. Use of Information</h3>
+
+            <p>
+                Information provided through customer enquiries
+                may be used to respond to questions, communicate
+                service details, manage bookings and provide
+                customer assistance.
+            </p>
+
+            <h3>3. Third-Party Services</h3>
+
+            <p>
+                WhatsApp is a third-party communication platform.
+                Its own privacy policy and terms apply when you
+                use its services.
+            </p>
+
+            <h3>4. Cookies and Tracking</h3>
+
+            <p>
+                This version of the website does not include
+                advertising pixels, analytics scripts or
+                application-level tracking cookies. Hosting
+                providers may maintain standard server logs.
+            </p>
+
+            <h3>5. Data Retention and Sharing</h3>
+
+            <p>
+                [Insert your actual data retention period,
+                information-sharing practices and deletion process.]
+            </p>
+
+            <h3>6. Privacy Requests</h3>
+
+            <p>
+                For questions about personal information or
+                requests concerning your data, contact ROYAL
+                STUDIO at +91 6204233617.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- TERMS AND CONDITIONS -->
+
+    <section id="terms">
+        <div class="container policy">
+
+            <div class="section-title">
+                <h2>Terms & Conditions</h2>
+            </div>
+
+            <h3>1. Website Purpose</h3>
+
+            <p>
+                This website provides information about ROYAL
+                STUDIO and enables customers to submit enquiries
+                through WhatsApp.
+            </p>
+
+            <h3>2. Booking Confirmation</h3>
+
+            <p>
+                A customer enquiry does not automatically confirm
+                a booking. Customers should receive confirmation
+                of the service, date, availability and total charges.
+            </p>
+
+            <h3>3. Pricing and Payments</h3>
+
+            <p>
+                Applicable service charges, taxes and additional
+                fees must be communicated before payment.
+                This website does not directly process payments.
+            </p>
+
+            <h3>4. Service Conditions</h3>
+
+            <p>
+                [Insert actual service eligibility, limitations,
+                customer responsibilities and booking conditions.]
+            </p>
+
+            <h3>5. Customer Assistance</h3>
+
+            <p>
+                For questions or complaints regarding a booking,
+                contact our published WhatsApp number.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- REFUND AND CANCELLATION -->
+
+    <section class="alternate" id="refund">
+        <div class="container policy">
+
+            <div class="section-title">
+                <h2>Cancellation & Refund Policy</h2>
+            </div>
+
+            <h3>Booking Cancellation</h3>
+
+            <p>
+                [Insert actual cancellation deadline,
+                applicable cancellation fees and procedure.]
+            </p>
+
+            <h3>Refund Eligibility</h3>
+
+            <p>
+                [Insert actual refund eligibility conditions,
+                including any non-refundable charges.]
+            </p>
+
+            <h3>Refund Processing</h3>
+
+            <p>
+                [Insert actual refund processing timeframe
+                and payment method.]
+            </p>
+
+            <p>
+                For cancellation or refund assistance,
+                contact +91 6204233617.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- WEBSITE TRANSPARENCY -->
+
+    <section id="transparency">
+        <div class="container policy">
+
+            <div class="section-title">
+                <h2>Website Transparency</h2>
+            </div>
+
+            <h3>Consistent Website Content</h3>
+
+            <p>
+                This website is designed to deliver the same
+                service information to visitors and automated
+                search engine or advertising review systems.
+            </p>
+
+            <h3>No Cloaking</h3>
+
+            <p>
+                This website does not use user-agent detection,
+                IP-based content switching, hidden destinations
+                or conditional redirects to present different
+                business information to review systems.
+            </p>
+
+            <h3>No Circumvention of Advertising Systems</h3>
+
+            <p>
+                ROYAL STUDIO intends to maintain transparent
+                advertising practices and accurate service
+                information. Advertising destinations and
+                customer communications should consistently
+                represent the actual business offering.
+            </p>
+
+            <h3>External Links</h3>
+
+            <p>
+                WhatsApp links are clearly identified and open
+                only when selected by the visitor. This website
+                does not automatically redirect visitors.
+            </p>
+
+            <h3>Independent Business Identity</h3>
+
+            <p>
+                [State the actual business ownership and any
+                relevant brand affiliation or lack of affiliation.]
+            </p>
+
+        </div>
+    </section>
+
+</main>
 
 <!-- FOOTER -->
 
-<footer class="footer" id="contact">
+<footer>
+    <div class="container">
 
-    <div class="footer-logo">
-        ROYAL<span>.</span> STUDIO
+        <a href="#home" class="logo">
+            ROYAL <span>STUDIO</span>
+        </a>
+
+        <div class="footer-links">
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms & Conditions</a>
+            <a href="#refund">Refund Policy</a>
+            <a href="#transparency">Website Transparency</a>
+        </div>
+
+        <p class="copyright">
+            © <span id="year"></span> ROYAL STUDIO.
+            All rights reserved.
+        </p>
+
     </div>
-
-    <p>
-        PREMIUM PHOTOGRAPHY & CREATIVE STUDIO
-    </p>
-
-    <p>
-        © 2026 ROYAL STUDIO. ALL RIGHTS RESERVED.
-    </p>
-
 </footer>
 
-<!-- FLOATING WHATSAPP BUTTON -->
-
-<a
-    href="https://wa.me/916204233617?text=I%20WANT%20ID%20HERE.."
-    class="float-whatsapp"
-    target="_blank"
-    onclick="return gtag_report_conversion(this.href)"
-    rel="noopener noreferrer">
-
-    ☎ BOOK NOW
-
+<a class="floating-whatsapp"
+   href="https://wa.me/916204233617?text=Hello%20ROYAL%20STUDIO%2C%20I%20want%20to%20know%20more.. "
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact ROYAL Studio on WhatsApp"
+   onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18647973515/Fh7WCKbv_tEdEIv9hbxF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }">
+    WhatsApp
 </a>
+
+<script>
+    // Mobile navigation only.
+    // No visitor filtering or conditional redirects.
+
+    const menuButton = document.querySelector('.menu-btn');
+    const navigation = document.querySelector('nav');
+
+    menuButton.addEventListener('click', function () {
+        const isOpen = navigation.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.querySelectorAll('nav a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            navigation.classList.remove('open');
+            menuButton.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    document.getElementById('year').textContent =
+        new Date().getFullYear();
+</script>
 
 </body>
 </html>
